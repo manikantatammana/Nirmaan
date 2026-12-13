@@ -72,12 +72,12 @@ export default function Team({ projectId, projectName, engineerName, onCreate })
         <div className="section-title"><h3>Assigned members</h3><span className="muted">{members.length} members</span></div>
         {loading ? <p className="muted">Loading members...</p> : members.length === 0 ? <p className="muted">No members assigned.</p> : (
           <div className="operation-table-wrapper">
-            <table className="operation-table">
+            <table className="operation-table responsive-records">
               <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Access</th></tr></thead>
               <tbody>{members.map(member => (
                 <tr key={member.id}>
-                  <td>{member.name}</td><td>{member.username}</td><td>{member.role}</td>
-                  <td><button className="icon-button danger-icon" disabled={busy || loading} onClick={() => remove(member)} aria-label={`Remove ${member.name}`} title="Remove project access"><Trash2 size={18} /></button></td>
+                  <td data-label="Name">{member.name}</td><td data-label="Username">{member.username}</td><td data-label="Role">{member.role}</td>
+                  <td data-label="Access"><button className="icon-button danger-icon" disabled={busy || loading} onClick={() => remove(member)} aria-label={`Remove ${member.name}`} title="Remove project access"><Trash2 size={18} /></button></td>
                 </tr>
               ))}</tbody>
             </table>

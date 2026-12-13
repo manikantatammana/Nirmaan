@@ -630,3 +630,80 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Phase 34: all workspace pages; desktop remains unchanged. */
+.mobile-workspace-menu { display: none; }
+@media (max-width: 1024px) {
+  .workspace,
+  .workspace.collapsed { display: block; }
+  .workspace > .workspace-sidebar { display: none; }
+  .workspace > .mobile-workspace-menu {
+    display: block; position: sticky; top: 0; z-index: 50;
+    background: #19221c; border-bottom: 1px solid #303c33;
+  }
+  .mobile-workspace-menu summary {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 60px; padding: 10px 16px; cursor: pointer;
+    list-style: none; font-size: 22px; font-weight: 800;
+  }
+  .mobile-workspace-menu summary::-webkit-details-marker { display: none; }
+  .mobile-brand-dot { color: #c9f478; }
+  .mobile-menu-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #c9f478; }
+  .mobile-workspace-menu nav {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px; padding: 8px 12px 14px; max-height: 65vh; overflow-y: auto;
+  }
+  .mobile-workspace-menu nav button {
+    display: flex; align-items: center; gap: 9px; text-align: left;
+    min-height: 44px; padding: 10px; border: 1px solid #354339;
+    border-radius: 8px; background: transparent; color: #f7f7f2; font-size: 13px;
+  }
+  .mobile-workspace-menu nav button svg { flex-shrink: 0; }
+  .mobile-workspace-menu nav button[aria-current="page"] { background: #354632; color: #c9f478; }
+  .workspace > .workspace-main { padding: 20px clamp(12px, 3vw, 30px); }
+  .workspace .workspace-header { margin-bottom: 18px; padding-bottom: 14px; }
+  .workspace .workspace-project-selector { margin-bottom: 18px; padding: 12px 16px; }
+  .workspace .workspace-project-selector strong { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 1024px) {
+  .workspace > .workspace-main { min-width: 0; width: 100%; }
+  .workspace .workspace-project-selector > div { min-width: 0; }
+  .workspace .workspace-project-selector select { min-width: 0; }
+  .workspace .project-hero > div { min-width: 0; overflow-wrap: anywhere; }
+  .workspace .workspace-form input, .workspace .workspace-form select { width: 100%; min-width: 0; }
+  .workspace .workspace-modal { max-height: 90dvh; }
+  .workspace .action-button, .workspace .quick-grid button { min-height: 44px; }
+}
+@media (max-width: 760px) {
+  .workspace .welcome-row h1 { letter-spacing: -0.8px; }
+  .workspace .expense-row { flex-wrap: wrap; }
+  .workspace .workspace-modal { padding: 18px; }
+  .workspace .modal-overlay { padding: 12px; }
+  .workspace .workspace-form input, .workspace select { font-size: 16px; }
+}
+
+/* Phase 34: constrain mobile workspace without clipping page content. */
+@media (max-width: 1024px) {
+  .workspace, .workspace.collapsed, .workspace > .workspace-main,
+  .workspace > .mobile-workspace-menu { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .workspace .workspace-main > *, .workspace .analytics-panel,
+  .workspace .metric-card, .workspace .project-card,
+  .workspace .project-hero, .workspace .workspace-project-selector { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .workspace .project-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .workspace .workspace-header > *, .workspace .section-title > *,
+  .workspace .welcome-row > *, .workspace .expense-row > *,
+  .workspace .quick-grid button > *, .workspace .project-card-body { min-width: 0; overflow-wrap: anywhere; }
+  .workspace .workspace-form, .workspace .workspace-form label,
+  .workspace .workspace-form textarea, .workspace .workspace-form input,
+  .workspace .workspace-form select, .workspace .workspace-modal { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .workspace .workspace-form textarea { width: 100%; }
+  .workspace .workspace-modal { overflow-wrap: anywhere; }
+  .workspace .modal-overlay { grid-template-columns: minmax(0, 1fr); }
+  .workspace img, .workspace video { max-width: 100%; height: auto; }
+  .workspace pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .workspace .action-button { max-width: 100%; white-space: normal; }
+}
+@media (max-width: 760px) {
+  .workspace .project-grid { grid-template-columns: minmax(0, 1fr); }
+}

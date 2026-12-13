@@ -206,7 +206,7 @@ export default function Attendance({ projectId, role }) {
 
           <div className="operation-table-wrapper">
 
-            <table className="operation-table">
+            <table className="operation-table responsive-records">
 
               <thead>
                 <tr>
@@ -226,7 +226,7 @@ export default function Attendance({ projectId, role }) {
                   return (
                     <tr key={worker.id}>
 
-                      <td>
+                      <td data-label="Worker">
                         <div className="worker-identity">
 
                           <div className="worker-avatar">
@@ -244,9 +244,9 @@ export default function Attendance({ projectId, role }) {
                         </div>
                       </td>
 
-                      <td>{worker.trade}</td>
+                      <td data-label="Trade">{worker.trade}</td>
 
-                      <td>
+                      <td data-label="Attendance">
                         {record ? (
                           <span
                             className={`attendance-status ${record.status}`}

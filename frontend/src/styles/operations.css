@@ -427,3 +427,124 @@
   padding: 15px 0;
   border-bottom: 1px solid #354339;
 }
+
+/* Phase 34: operational pages, mobile and tablet only */
+@media (max-width: 1024px) {
+  .operations-page { min-width: 0; }
+  .operations-page .attendance-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .operations-page .operation-summary {
+    min-width: 0;
+    margin-top: 12px;
+    padding: 14px;
+    gap: 10px;
+  }
+  .operations-page .attendance-summary .operation-summary { margin-top: 0; }
+  .operations-page .operation-summary h2 { font-size: 24px; overflow-wrap: anywhere; }
+  .operations-page .operation-summary p { line-height: 1.4; overflow-wrap: anywhere; }
+  .operations-page .operation-table-wrapper { max-width: 100%; margin: 16px 0; }
+  .operations-page .operation-table th,
+  .operations-page .operation-table td { padding: 12px; }
+  .operations-page .worker-actions { flex-wrap: wrap; }
+  .operations-page .worker-actions button { width: 44px; height: 44px; }
+  .operations-page .present-button,
+  .operations-page .absent-button { min-height: 44px; }
+  .operations-page .material-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+  .operations-page .material-card { min-width: 0; padding: 16px; }
+  .operations-page .material-card h2 { overflow-wrap: anywhere; }
+  .operations-page .material-actions { flex-wrap: wrap; }
+  .operations-page .material-actions button { min-height: 44px; }
+  .operations-page .worker-toolbar { margin-top: 16px; gap: 10px; }
+  .operations-page .operation-search,
+  .operations-page .operation-date { max-width: 100%; min-height: 44px; font-size: 16px; }
+  .operations-page .worker-filters { max-width: 100%; }
+  .operations-page .worker-filters button { min-height: 44px; padding: 8px 12px; }
+}
+@media (max-width: 600px) {
+  .operations-page .operation-summary { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; }
+  .operations-page .operation-summary h2 { font-size: 23px; }
+  .operations-page .worker-toolbar .operation-search { width: 100%; }
+  .operations-page .worker-filters { width: 100%; }
+  .operations-page .worker-filters button { flex: 1; min-width: 0; }
+  .operations-page .material-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keep wide tables scrollable inside their own container. */
+@media (max-width: 1024px) {
+  .workspace .operations-page, .workspace .operations-page > *,
+  .workspace .operation-table-wrapper { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .workspace .operation-table-wrapper { width: 100%; overflow-x: auto; }
+  .workspace .operation-summary > *, .workspace .material-card-header > *,
+  .workspace .worker-toolbar > *, .workspace .material-actions > * { min-width: 0; overflow-wrap: anywhere; }
+  .workspace .material-actions button { flex: 1 1 110px; white-space: normal; }
+  .workspace .attendance-actions { flex-wrap: wrap; }
+  .workspace .worker-filters { flex-wrap: wrap; }
+  .workspace .worker-filters button { overflow-wrap: anywhere; }
+  .workspace .material-card, .workspace .material-grid { max-width: 100%; min-width: 0; }
+}
+
+
+/* Mobile/tablet record cards: preserve the original desktop table. */
+@media (max-width: 1024px) {
+  .operations-page .operation-table-wrapper:has(.responsive-records) {
+    background: transparent; border: 0; border-radius: 0; overflow-x: auto; position: relative;
+  }
+  .operations-page .responsive-records { display: block; width: 100%; min-width: 0; }
+  .operations-page .responsive-records thead {
+    position: absolute; width: 1px; height: 1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .operations-page .responsive-records tbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .operations-page .responsive-records tr {
+    display: block; min-width: 0; padding: 12px 14px;
+    background: #1b241e; border: 1px solid #354339; border-radius: 14px;
+  }
+  .operations-page .responsive-records td {
+    display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center; gap: 10px; padding: 10px 0;
+    border-bottom: 1px solid #354339; overflow-wrap: anywhere;
+  }
+  .operations-page .responsive-records td::before {
+    content: attr(data-label); color: #a0ada3; font-size: 12px; font-weight: 600;
+  }
+  .operations-page .responsive-records td:first-child {
+    display: block; font-size: 16px; font-weight: 700; padding-top: 4px;
+  }
+  .operations-page .responsive-records td:first-child::before { display: none; }
+  .operations-page .responsive-records td:last-child { border-bottom: 0; }
+  .operations-page .responsive-records td > * { min-width: 0; max-width: 100%; }
+  .operations-page .responsive-records td[data-label="Actions"],
+  .operations-page .responsive-records td[data-label="Attendance"],
+  .operations-page .responsive-records td[data-label="Access"] {
+    grid-template-columns: minmax(0, 1fr); gap: 8px;
+  }
+  .operations-page .responsive-records .icon-button { min-width: 44px; min-height: 44px; }
+  .operations-page .responsive-records .attendance-actions { display: flex; flex-wrap: wrap; }
+  .operations-page .responsive-records .attendance-actions button { flex: 1 1 90px; }
+  .operations-page .responsive-records .attendance-status { justify-self: start; }
+  .operations-page .responsive-records .worker-identity { min-width: 0; }
+  .operations-page .responsive-records .worker-identity strong { overflow-wrap: anywhere; }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  .operations-page .responsive-records tbody { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+}
+
+/* Constrain mobile record cards without changing desktop tables. */
+@media (max-width: 1024px) {
+  .operations-page .responsive-records,
+  .operations-page .responsive-records tbody,
+  .operations-page .responsive-records tr,
+  .operations-page .responsive-records td {
+    width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+  .operations-page .responsive-records .attendance-actions,
+  .operations-page .responsive-records .worker-actions {
+    min-width: 0; max-width: 100%; flex-wrap: wrap;
+  }
+  .operations-page .responsive-records .attendance-actions button {
+    min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere;
+  }
+}

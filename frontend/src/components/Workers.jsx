@@ -251,7 +251,7 @@ export default function Workers({ projectId, role }) {
       {!loading && !error && (
         <div className="operation-table-wrapper">
 
-          <table className="operation-table">
+          <table className="operation-table responsive-records">
 
             <thead>
               <tr>
@@ -272,7 +272,7 @@ export default function Workers({ projectId, role }) {
               {filteredWorkers.map(worker => (
                 <tr key={worker.id}>
 
-                  <td>
+                  <td data-label="Worker">
                     <div className="worker-identity">
                       <div className="worker-avatar">
                         {worker.name[0].toUpperCase()}
@@ -282,12 +282,12 @@ export default function Workers({ projectId, role }) {
                     </div>
                   </td>
 
-                  <td>{worker.trade}</td>
+                  <td data-label="Trade">{worker.trade}</td>
 
-                  <td>{worker.joining_date || "—"}</td>
+                  <td data-label="Joining date">{worker.joining_date || "—"}</td>
 
                   {role !== "supervisor" && (
-                    <td>
+                    <td data-label="Daily wage">
                       {worker.daily_wage == null ? (
                         <span className="pending-wage">
                           Pending
@@ -299,7 +299,7 @@ export default function Workers({ projectId, role }) {
                     </td>
                   )}
 
-                  <td>
+                  <td data-label="Status">
                     <span
                       className={`attendance-status ${
                         worker.is_active ? "present" : "absent"
@@ -311,7 +311,7 @@ export default function Workers({ projectId, role }) {
                   </td>
 
                   {canManage && (
-                    <td>
+                    <td data-label="Actions">
                       <div className="worker-actions">
 
                         {!!worker.is_active && (

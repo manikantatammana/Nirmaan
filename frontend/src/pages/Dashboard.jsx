@@ -293,7 +293,7 @@ export default function Dashboard() {
 
   return (
     <div
-      className={`workspace ${collapsed ? "collapsed" : ""}`}
+      className={`workspace ${collapsed ? "collapsed" : ""} ${page !== "Overview" ? "workspace-operations" : ""}`}
     >
 
       {/* SIDEBAR */}
@@ -359,6 +359,26 @@ export default function Dashboard() {
         </div>
 
       </aside>
+
+      {/* Mobile navigation for all workspace pages */}
+      {(
+        <details className="mobile-workspace-menu" key={page}>
+          <summary><span>nirmaan<span className="mobile-brand-dot">.</span></span><span className="mobile-menu-label"><Menu size={20} /> Menu</span></summary>
+          <nav aria-label="Mobile workspace navigation">
+            {navigation.map(({ name, icon: Icon }) => (
+              <button key={name} type="button" aria-current={page === name ? "page" : undefined}
+                onClick={event => {
+                  event.currentTarget.closest("details").open = false;
+                  changePage(name);
+                  window.scrollTo({ top: 0, behavior: "instant" });
+                }}>
+                <Icon size={20} /> {name}
+              </button>
+            ))}
+            <button type="button" onClick={handleLogout}><LogOut size={20} /> Sign out</button>
+          </nav>
+        </details>
+      )}
 
       {/* MAIN WORKSPACE */}
 
